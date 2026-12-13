@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0a0a0b;
+  --bg-slate: #111114;
+  --bg-card: #151519;
+  --gold-primary: #c9a96e;
+  --gold-bright: #e2c78c;
+  --text-alabaster: #f5f3ef;
+  --text-pewter: #9e9b93;
+}
+
+@theme inline {
+  --color-obsidian: #0a0a0b;
+  --color-slate-dark: #111114;
+  --color-gold: #c9a96e;
+  --color-gold-light: #e2c78c;
+  --color-alabaster: #f5f3ef;
+  --color-pewter: #9e9b93;
+  --font-serif: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0a0a0b;
+  color: #f5f3ef;
+}
+
+body {
+  background-color: #0a0a0b;
+  color: #f5f3ef;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Precision architectural grid texture */
+.horology-grid {
+  background-image:
+    linear-gradient(rgba(201, 169, 110, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 169, 110, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Mechanical watch movement keyframes */
+@keyframes gearSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gearSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes balanceOscillate {
+  0%,
+  100% {
+    transform: rotate(-46deg);
+  }
+  50% {
+    transform: rotate(46deg);
+  }
+}
+
+@keyframes sweepSeconds {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotorSwing {
+  0%,
+  100% {
+    transform: rotate(-34deg);
+  }
+  50% {
+    transform: rotate(48deg);
+  }
+}
+
+@keyframes vernierRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes glassSweep {
+  0% {
+    transform: translateX(-140%) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(140%) rotate(25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(140%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heroFloatMacro {
+  0%,
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes crystalGlintSweep {
+  0% {
+    transform: translate(-280px, -280px) rotate(32deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(280px, 280px) rotate(32deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(280px, 280px) rotate(32deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gear-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gearSpinCW 12s linear infinite;
+}
+
+.gear-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gearSpinCCW 8s linear infinite;
+}
+
+.gear-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gearSpinCW 4.5s linear infinite;
+}
+
+.hero-gear-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gearSpinCW 9s linear infinite;
+}
+
+.hero-gear-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gearSpinCCW 6.5s linear infinite;
+}
+
+.hero-gear-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gearSpinCW 3.8s linear infinite;
+}
+
+.hero-balance {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: balanceOscillate 0.62s ease-in-out infinite;
+}
+
+.hero-watch-breathe {
+  animation: heroFloatMacro 16s ease-in-out infinite;
+}
+
+.hero-crystal-glint {
+  animation: crystalGlintSweep 5.5s ease-in-out infinite;
+}
+
+.balance-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: balanceOscillate 0.68s ease-in-out infinite;
+}
+
+.rotor-swing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rotorSwing 5.5s ease-in-out infinite;
+}
+
+.sweep-hand {
+  transform-origin: 200px 200px;
+  animation: sweepSeconds 60s steps(480, end) infinite;
+}
+
+.vernier-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vernierRotate 90s linear infinite;
+}
+
+.pulse-gold {
+  animation: subtlePulse 2.4s ease-in-out infinite;
+}
+
+.hero-reveal {
+  animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-reveal-delay-2 {
+  animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.glass-sheen {
+  animation: glassSweep 6.5s ease-in-out infinite;
+}
+
+/* Range slider styling for assembly scrubber */
+input[type="range"].horology-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].horology-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+input[type="range"].horology-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: #c9a96e;
+  border: 2px solid #0a0a0b;
+  box-shadow: 0 0 12px rgba(201, 169, 110, 0.55);
+  transition: transform 0.2s ease;
+}
+
+input[type="range"].horology-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-cw,
+  .gear-ccw,
+  .gear-fast,
+  .hero-gear-cw,
+  .hero-gear-ccw,
+  .hero-gear-fast,
+  .hero-balance,
+  .hero-watch-breathe,
+  .hero-crystal-glint,
+  .balance-wheel,
+  .rotor-swing,
+  .sweep-hand,
+  .vernier-ring,
+  .pulse-gold,
+  .hero-reveal,
+  .hero-reveal-delay-1,
+  .hero-reveal-delay-2,
+  .glass-sheen {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
